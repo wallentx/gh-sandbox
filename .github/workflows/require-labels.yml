@@ -13,12 +13,15 @@ jobs:
       status: ${{ steps.check-labels.outputs.status }}
     steps:
       - id: check-labels
-        uses: wallentx/github-action-required-labels@v2.2.1
+        uses: wallentx/github-action-required-labels@main
         with:
           mode: exactly
           count: 1
-          labels: "added, modified, fixed"
+          labels: "added, changed, fixed, checkpoint"
           exit_type: success
+          add_comment: true
+          message: "This PR is being prevented from merging because you must add a required label."
+
       - run: echo SUCCESS
         if: steps.check-labels.outputs.status == 'success'
       - run: echo FAILURE && exit 1
